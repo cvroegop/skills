@@ -15,7 +15,7 @@ git clone https://github.com/cvroegop/skills.git
 ln -s "$PWD/skills/improve-my-prompt" ~/.claude/skills/improve-my-prompt
 ```
 
-Then use it in Claude Code with `/improve-my-prompt <your prompt>`, or just ask Claude to "improve my prompt".
+Then use it in Claude Code with `/improve-my-prompt <your prompt>`. The skill sets `disable-model-invocation: true`, so Claude never loads it on its own; it only runs when you type the slash command.
 
 ## Credits
 
