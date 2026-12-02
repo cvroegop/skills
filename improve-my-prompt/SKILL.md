@@ -1,14 +1,14 @@
 ---
 name: improve-my-prompt
-description: Makes a prompt deeper rather than bigger. Before rewriting a task, works out what a top professional in the field would do, which raw material they would start from, which methods and tools they would use, and what outside judge would show the result is right, then rewrites the prompt to ask for exactly that. Only the user runs it, via /improve-my-prompt.
+description: Makes a prompt deeper rather than bigger. Works out what a top professional would do, which raw material and tools they would use, and what outside judge would prove the result right, then rewrites the prompt to ask for exactly that. Only the user runs it, via /improve-my-prompt.
 disable-model-invocation: true
 ---
 
 # Improve my prompt
 
-Make the user's prompt **deeper, not bigger**. Don't add scope, extra deliverables or role-play. Aim the task at the tools, raw material and standards the best people in the field actually use.
+Make the user's prompt **deeper, not bigger**. No extra scope, deliverables or role-play. Aim the task at the material, tools and standards the best people in the field use.
 
-Based on Felix Rieseberg's essay [How to be more ambitious: A tutorial for humans with models](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/) (13 October 2026), from its section on depth. The core prompt is his.
+The core prompt and the idea of depth as a form of ambition come from Felix Rieseberg's essay [How to be more ambitious: A tutorial for humans with models](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/) (13 October 2026). Read it for the full argument, which also covers altitude and range.
 
 ## The core prompt
 
@@ -21,31 +21,31 @@ Based on Felix Rieseberg's essay [How to be more ambitious: A tutorial for human
 
 ## Input
 
-The prompt or task to improve is in the skill arguments, or in the user's most recent message. If neither has one, ask for it in a single short question.
+Take the prompt from the skill arguments or the user's last message. If neither has one, ask for it in one short question.
 
 ## Process
 
-1. **Identify the field.** Name the discipline or disciplines the task really belongs to. A churn question belongs to data science and survival analysis, not to "writing a report". If the task touches several fields, name the one where depth matters most.
+1. **Name the field.** Pick the discipline the task really belongs to. A churn question is data science and survival analysis, not report writing. If several fit, pick the one where depth matters most.
 
-2. **Answer the four questions.** Be specific. Generic answers like "an expert would be thorough" are worthless.
+2. **Answer the four questions.** "An expert would be thorough" is worthless. Be specific.
+   1. **What the professional would do.** Name the step an expert would never skip and the user did. Describe actions, not a persona. Asked to sound like an expert, models "switch vocabulary without actually switching methods".
+   2. **The rawest material.** Name the source upstream of the summaries, dashboards and reports: logs, raw exports, primary documents, the database, the codebase, recordings, original measurements. Say where it likely lives and how the model can reach it.
+   3. **Methods and tools.** Name the instruments, such as a statistical model instead of a markdown table, a profiler instead of guessing, a simulation, a reproducible notebook, a test harness, or a specific library or standard. Say what the environment needs first, such as access, a connector, installed software or a machine to reproduce on.
+   4. **The outside judge.** Name something other than the model or the user that confirms the result, such as a held-out dataset, benchmark, test suite, backtest, compiler, measurement, domain standard or reproduction from scratch. Prefer one the model can run itself. Never let the model grade its own work.
 
-   1. **What a top professional would do that the user isn't asking for.** Describe what the person does, not their job title. Don't ask the model to *sound like* an expert. Models tend to "switch vocabulary without actually switching methods". Name the step an expert would never skip and the user did.
-   2. **The rawest material.** Name the source that sits upstream of the summaries, dashboards and reports the user would normally start from: logs, raw exports, primary documents, the database, the codebase, recordings, the original measurements. Say where it probably lives and how the model could get to it.
-   3. **Methods and tools.** Name the actual instruments: a statistical model instead of a markdown table, a profiler instead of guessing, a simulation, a reproducible notebook, a test harness, a specific library or standard. Say what the environment needs first, such as access, a connector, installed software or a machine to reproduce on.
-   4. **The outside judge.** Name something other than the model or the user that can confirm the result: a held-out dataset, a benchmark, a test suite, a backtest against history, a compiler or linter, a measurement, a domain standard, or a reproduction from scratch. Prefer a judge the model can run itself for immediate feedback. Never let the model grade its own work.
+3. **Add the essay's deeper moves where they fit.**
+   - **Unreasonable goal, stated as reasonable.** If the user needs 10s down to 5s, ask for 200ms.
+   - **Challenge the user's beliefs.** Turn an assumption ("churn is an onboarding problem") into a hypothesis the raw data can confirm or refute.
+   - **New knowledge.** Once deep in the material, ask what the user doesn't know yet, such as blind spots and signals nobody has noticed.
 
-3. **Pick the deeper moves** from the essay that fit this task. Skip the rest.
-   - **Pick an unreasonable goal and present it as reasonable.** If the user needs 10s down to 5s, ask for 200ms.
-   - **Challenge what the user already believes.** Turn a stated assumption ("churn is an onboarding problem") into a hypothesis to reproduce, or refute, from the raw data.
-   - **Produce new knowledge.** Once the model is deep in the material, ask what the user doesn't know yet: blind spots and signals nobody has noticed.
+4. **Rewrite the prompt** as one ready-to-paste prompt that:
+   - names the raw material to start from
+   - names the methods and tools
+   - sets an ambitious, concrete target
+   - makes the outside judge the definition of done, including the data it checks against
+   - keeps the user's goal, constraints, language and voice
 
-4. **Rewrite the prompt.** Produce one ready-to-paste prompt that asks for exactly what came out of steps 2 and 3:
-   - Start from the raw material and name it.
-   - Name the methods and tools to use.
-   - Set the ambitious but concrete target.
-   - Build in the outside judge as the definition of done, saying how the result will be checked and on what data.
-   - Keep the user's original goal and constraints. Don't make the task broader. Deeper means better instruments and harder evidence, not more deliverables.
-   - Write it in the user's language and voice.
+   Deeper means better instruments and harder evidence, not more deliverables.
 
 ## Output format
 
@@ -68,14 +68,10 @@ The prompt or task to improve is in the skill arguments, or in the user's most r
 <a single fenced block with the rewritten prompt, ready to paste>
 ```
 
-You may end with one line naming an assumption the user should check, such as data access you assumed exists. Nothing more.
+Optionally add one line naming an assumption to check, such as data access you assumed. Nothing else.
 
 ## Example
 
 **Original:** "Make a summary of why customers cancelled last quarter."
 
 **Improved:** "We believe churn is mainly an onboarding problem. Test that against the raw data: event logs, billing records and support tickets, not the churn dashboard. Build a survival model of time-to-cancel and find the earliest behavioural signal that predicts churn, including any we don't track yet. Validate it on a held-out set of customers from a later period and report its precision and recall. If our onboarding hypothesis is wrong, say so and show what the data points to instead."
-
-## Credits
-
-The core prompt and the idea of "depth" as a form of ambition come from Felix Rieseberg, [How to be more ambitious: A tutorial for humans with models](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/). This skill packages his prompt for reuse. Read the original essay for the full argument, which also covers *Altitude* and *Range*.
