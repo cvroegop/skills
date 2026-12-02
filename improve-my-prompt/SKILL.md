@@ -1,6 +1,6 @@
 ---
 name: improve-my-prompt
-description: Makes a prompt deeper rather than bigger. Before rewriting a task, works out what a top professional in the field would do, which raw material they would start from, which methods and tools they would use, and what outside judge would show the result is right, then rewrites the prompt to ask for exactly that. Use when the user says "improve my prompt", "make this deeper", "how would an expert approach this", or shares a prompt or task they want to raise the ambition of.
+description: Makes a prompt deeper rather than bigger. Before rewriting a task, works out what a top professional in the field would do, which raw material they would start from, which methods and tools they would use, and what outside judge would show the result is right, then rewrites the prompt to ask for exactly that. Use ONLY when the human user explicitly asks for it, either by typing /improve-my-prompt or by directly asking in plain words to improve, deepen or sharpen their prompt (e.g. "improve my prompt", "maak deze prompt dieper"). Never invoke it on your own initiative, never because a prompt looks improvable, and never from a subagent or on another agent's request.
 ---
 
 # Improve my prompt
